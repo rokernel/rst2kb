@@ -18,8 +18,8 @@ flowchart LR
   F --> G
 
   G --> H[POST /api/v1/files/]
-  H --> I[GET /api/v1/files/{id}/process/status]
-  I --> J[POST /api/v1/knowledge/{kb_id}/file/add]
+  H --> I[GET /api/v1/files/:id/process/status]
+  I --> J[POST /api/v1/knowledge/:kb_id/file/add]
   J --> K[upload_report.json]
 ```
 
@@ -44,10 +44,10 @@ sequenceDiagram
     S->>OW: POST /api/v1/files/
     OW-->>S: file_id
     loop until complete/error/timeout
-      S->>OW: GET /api/v1/files/{file_id}/process/status
+      S->>OW: GET /api/v1/files/:file_id/process/status
       OW-->>S: status
     end
-    S->>OW: POST /api/v1/knowledge/{id}/file/add
+    S->>OW: POST /api/v1/knowledge/:id/file/add
     OW-->>S: attach response
   end
   S->>S: write upload_report.json

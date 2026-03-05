@@ -12,5 +12,5 @@ flowchart LR
   H --> I[skip duplicate batch content]
   I --> J[POST /api/v1/files/]
   J --> K[GET processing status]
-  K --> L[POST /api/v1/knowledge/{id}/file/add]
+  K --> L[POST /api/v1/knowledge/:id/file/add]
   L --> M[upload_report.json]
