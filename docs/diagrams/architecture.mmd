@@ -1,0 +1,16 @@
+flowchart LR
+  A[RST source tree] --> B[export command]
+  B --> C[preprocess RST include and literalinclude]
+  C --> D[docutils conversion]
+  D --> E[txt output]
+  D --> F[manifest.json]
+
+  E --> G[upload command]
+  F --> G
+
+  G --> H[skip empty content]
+  H --> I[skip duplicate batch content]
+  I --> J[POST /api/v1/files/]
+  J --> K[GET processing status]
+  K --> L[POST /api/v1/knowledge/{id}/file/add]
+  L --> M[upload_report.json]
